@@ -1,0 +1,57 @@
+{
+  "id": "building-survey-example",
+  "name": "建筑目标调查示例",
+  "version": "2.0.0",
+  "description": "确认单景光学影像与调查范围 → 准备建筑检测输入 → 仅保留置信度至少 0.9 的建筑 → 汇总建筑调查结果与限制",
+  "operation": "detection",
+  "modality": "optical",
+  "minInputs": 1,
+  "maxInputs": 1,
+  "steps": [
+    {
+      "id": "check-inputs",
+      "type": "validate_inputs",
+      "title": "确认单景光学影像与调查范围"
+    },
+    {
+      "id": "run-preprocessing",
+      "type": "tool",
+      "title": "准备建筑检测输入",
+      "operation": "preprocessing",
+      "parameters": {
+        "tileSize": 256,
+        "normalize": true
+      }
+    },
+    {
+      "id": "run-detection",
+      "type": "tool",
+      "title": "仅保留置信度至少 0.9 的建筑",
+      "operation": "detection",
+      "parameters": {
+        "targetClasses": [
+          "building"
+        ],
+        "confidenceThreshold": 0.9,
+        "tileSize": 256
+      }
+    },
+    {
+      "id": "write-report",
+      "type": "summarize",
+      "title": "汇总建筑调查结果与限制"
+    }
+  ],
+  "goal": "在单景光学影像中筛选置信度至少 0.9 的建筑目标，并交付来源可追溯的调查报告。",
+  "whenToUse": "只需要建筑目标，不需要船舶等其他类别时；需显式启用本示例。",
+  "failurePolicy": "stop",
+  "deliverables": [
+    "输入数据 ID 与产物引用",
+    "各执行步骤的状态记录",
+    "包含工具摘要、来源和限制的任务报告"
+  ],
+  "limitations": [
+    "当前模型和数据均为模拟，不能用于真实遥感调查结论。",
+    "输入检查仅验证元数据；云量检查、真实配准及人工复核未实现。"
+  ]
+}

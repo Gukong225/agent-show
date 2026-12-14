@@ -1,0 +1,68 @@
+{
+  "id": "mft-houston-classification",
+  "name": "MFT 高光谱与 LiDAR 融合分类",
+  "operation": "classification",
+  "version": "1.1.0",
+  "modality": "optical",
+  "minInputs": 1,
+  "maxInputs": 1,
+  "goal": "对已配准的 Houston 配对 patch 执行 15 类分类，汇总样本统计和可选测试指标。",
+  "steps": [
+    {
+      "id": "check-pairs",
+      "type": "validate_inputs",
+      "title": "检查配对 patch 数据索引"
+    },
+    {
+      "id": "mft-inference",
+      "type": "tool",
+      "operation": "classification",
+      "title": "读取 HSI/LiDAR patch → 融合推理 → 统计类别与保存预测",
+      "parameters": {
+        "normalize": false,
+        "classes": [
+          "healthy_grass",
+          "stressed_grass",
+          "synthetic_grass",
+          "trees",
+          "soil",
+          "water",
+          "residential",
+          "commercial",
+          "road",
+          "highway",
+          "railway",
+          "parking_lot_1",
+          "parking_lot_2",
+          "tennis_court",
+          "running_track"
+        ]
+      }
+    },
+    {
+      "id": "render-classification-map",
+      "type": "tool",
+      "operation": "classification_map",
+      "title": "读取分类预测与空间索引 → 生成带图例的地物分类图",
+      "when": "classification_map_requested",
+      "parameters": {}
+    },
+    {
+      "id": "report",
+      "type": "summarize",
+      "title": "汇总真实分类结果与限制"
+    }
+  ],
+  "failurePolicy": "stop",
+  "limitations": [
+    "仅支持按训练约定准备的 11×11 patch，不直接处理任意 GeoTIFF 或自动配准。",
+    "占比为输入样本占比，不是全区域面积占比。",
+    "分类图仅绘制已预测的测试像素，其他位置为NoData；仅有像素坐标，未设置地理参考。"
+  ],
+  "datasetIds": [
+    "houston-mft-test"
+  ],
+  "priority": 100,
+  "description": "检查 Houston 配对 patch → MFT 高光谱/LiDAR 联合分类 → 校验结果 → 汇总15类样本占比与指标",
+  "prompt": "对 Houston 高光谱和 LiDAR 做地物分类并生成分类图"
+}

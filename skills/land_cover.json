@@ -1,0 +1,55 @@
+{
+  "id": "land-cover",
+  "name": "区域土地覆盖调查",
+  "operation": "classification",
+  "version": "2.0.0",
+  "description": "检查单景光学影像与波段信息 → 准备土地覆盖模型输入 → 识别四类土地覆盖并返回占比 → 汇总土地覆盖调查报告",
+  "modality": "optical",
+  "minInputs": 1,
+  "maxInputs": 1,
+  "steps": [
+    {
+      "id": "check-inputs",
+      "type": "validate_inputs",
+      "title": "检查单景光学影像与波段信息"
+    },
+    {
+      "id": "run-preprocessing",
+      "type": "tool",
+      "title": "准备土地覆盖模型输入",
+      "operation": "preprocessing",
+      "parameters": {}
+    },
+    {
+      "id": "run-classification",
+      "type": "tool",
+      "title": "识别四类土地覆盖并返回占比",
+      "operation": "classification",
+      "parameters": {
+        "classes": [
+          "water",
+          "vegetation",
+          "built_up",
+          "bare_soil"
+        ]
+      }
+    },
+    {
+      "id": "write-report",
+      "type": "summarize",
+      "title": "汇总土地覆盖调查报告"
+    }
+  ],
+  "goal": "统计指定光学影像中水体、植被、建设用地和裸地的占比，保留分类结果引用。",
+  "whenToUse": "需要了解调查区域的地物组成时。",
+  "failurePolicy": "stop",
+  "deliverables": [
+    "输入数据 ID 与产物引用",
+    "各执行步骤的状态记录",
+    "包含工具摘要、来源和限制的任务报告"
+  ],
+  "limitations": [
+    "当前模型和数据均为模拟，不能用于真实遥感调查结论。",
+    "输入检查仅验证元数据；云量检查、真实配准及人工复核未实现。"
+  ]
+}

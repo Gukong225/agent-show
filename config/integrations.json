@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0",
+  "integrations": [{
+    "id": "mft-houston", "enabled": true,
+    "datasetIds": ["houston-mft-test"],
+    "modelsConfig": "config/models.mft.example.json",
+    "toolsConfig": "config/tools.mft.example.json",
+    "validatorsConfig": "config/validators.mft.example.json"
+  }]
+}

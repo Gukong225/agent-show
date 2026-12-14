@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "enabled": false,
+  "validators": [
+    {
+      "operation": "detection",
+      "enabled": true,
+      "constraints": {
+        "minConfidence": 0.5,
+        "allowedClasses": [
+          "building",
+          "ship"
+        ],
+        "minTargets": 0,
+        "maxTargets": 10000,
+        "withinInputBounds": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "bi-temporal-change",
+  "name": "两期土地覆盖变化调查",
+  "operation": "change_detection",
+  "version": "2.0.0",
+  "description": "核对前后时相及网格一致性 → 准备两期变化检测输入 → 检测地物变化并读取转移统计 → 汇总两期变化调查报告",
+  "modality": "optical",
+  "minInputs": 2,
+  "maxInputs": 2,
+  "steps": [
+    {
+      "id": "check-inputs",
+      "type": "validate_inputs",
+      "title": "核对前后时相及网格一致性"
+    },
+    {
+      "id": "run-preprocessing",
+      "type": "tool",
+      "title": "准备两期变化检测输入",
+      "operation": "preprocessing",
+      "parameters": {}
+    },
+    {
+      "id": "run-change_detection",
+      "type": "tool",
+      "title": "检测地物变化并读取转移统计",
+      "operation": "change_detection",
+      "parameters": {
+        "changeType": "land_cover"
+      }
+    },
+    {
+      "id": "write-report",
+      "type": "summarize",
+      "title": "汇总两期变化调查报告"
+    }
+  ],
+  "goal": "比较同一区域两期影像，返回变化占比及模型给出的地物转移统计。",
+  "whenToUse": "需要比较前后两期区域地物变化时。",
+  "failurePolicy": "stop",
+  "deliverables": [
+    "输入数据 ID 与产物引用",
+    "各执行步骤的状态记录",
+    "包含工具摘要、来源和限制的任务报告"
+  ],
+  "limitations": [
+    "当前模型和数据均为模拟，不能用于真实遥感调查结论。",
+    "输入检查仅验证元数据；云量检查、真实配准及人工复核未实现。"
+  ]
+}

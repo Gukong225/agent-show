@@ -1,0 +1,54 @@
+{
+  "id": "object-detection",
+  "name": "区域建筑与船舶目标清查",
+  "operation": "detection",
+  "version": "2.0.0",
+  "description": "核对清查影像与空间范围 → 准备目标检测输入 → 检测建筑与船舶目标 → 整理目标清查报告",
+  "modality": "optical",
+  "minInputs": 1,
+  "maxInputs": 1,
+  "steps": [
+    {
+      "id": "check-inputs",
+      "type": "validate_inputs",
+      "title": "核对清查影像与空间范围"
+    },
+    {
+      "id": "run-preprocessing",
+      "type": "tool",
+      "title": "准备目标检测输入",
+      "operation": "preprocessing",
+      "parameters": {}
+    },
+    {
+      "id": "run-detection",
+      "type": "tool",
+      "title": "检测建筑与船舶目标",
+      "operation": "detection",
+      "parameters": {
+        "targetClasses": [
+          "building",
+          "ship"
+        ],
+        "confidenceThreshold": 0.5
+      }
+    },
+    {
+      "id": "write-report",
+      "type": "summarize",
+      "title": "整理目标清查报告"
+    }
+  ],
+  "goal": "找出单景光学影像中的建筑与船舶目标，交付带类别和置信度的空间结果引用。",
+  "whenToUse": "需要对区域内目标进行初步清查时。",
+  "failurePolicy": "stop",
+  "deliverables": [
+    "输入数据 ID 与产物引用",
+    "各执行步骤的状态记录",
+    "包含工具摘要、来源和限制的任务报告"
+  ],
+  "limitations": [
+    "当前模型和数据均为模拟，不能用于真实遥感调查结论。",
+    "输入检查仅验证元数据；云量检查、真实配准及人工复核未实现。"
+  ]
+}

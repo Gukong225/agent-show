@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0",
+  "models": [
+    {
+      "id": "demo-core",
+      "provider": "mock",
+      "enabled": true,
+      "mode": "mock",
+      "version": "synthetic-fixtures-v2",
+      "operations": [
+        "classification",
+        "detection",
+        "change_detection",
+        "preprocessing",
+        "time_series"
+      ],
+      "device": "cpu",
+      "weightsPath": null,
+      "options": {}
+    },
+    {
+      "id": "demo-classifier",
+      "provider": "mock",
+      "enabled": true,
+      "mode": "mock",
+      "version": "synthetic-fixtures-v2",
+      "operations": [
+        "classification"
+      ],
+      "device": "cpu",
+      "weightsPath": null,
+      "options": {}
+    },
+    {
+      "id": "private-classifier-template",
+      "provider": "python_factory",
+      "enabled": false,
+      "mode": "real",
+      "version": "replace-with-your-model-version",
+      "operations": [
+        "classification"
+      ],
+      "device": "cuda:0",
+      "weightsPath": "../weights/your_classifier.pt",
+      "factory": "your_package.models:create_model",
+      "options": {
+        "batchSize": 4,
+        "apiKeyEnv": "TERRA_MODEL_API_KEY"
+      }
+    },
+    {
+      "id": "remote-detector-template",
+      "provider": "http_api",
+      "enabled": false,
+      "mode": "real",
+      "version": "server-model-v1",
+      "operations": [
+        "detection"
+      ],
+      "device": "server",
+      "weightsPath": null,
+      "options": {
+        "endpoint": "http://127.0.0.1:8100/predict",
+        "apiKeyEnv": null,
+        "timeoutSeconds": 60
+      }
+    }
+  ],
+  "llm": {
+    "enabled": true,
+    "provider": "openai_compatible",
+    "model": "remote-sensing-planner",
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "apiKeyEnv": "TERRA_LLM_API_KEY",
+    "temperature": 0.0,
+    "maxOutputTokens": 2048,
+    "timeoutSeconds": 60,
+    "jsonMode": true,
+    "tokenParameter": "max_tokens",
+    "apiKey": ""
+  }
+}

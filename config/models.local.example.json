@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "models": [
+    {
+      "id": "demo-core",
+      "provider": "mock",
+      "enabled": true,
+      "mode": "mock",
+      "version": "synthetic-fixtures-v2",
+      "operations": [
+        "classification",
+        "detection",
+        "change_detection",
+        "preprocessing",
+        "time_series"
+      ],
+      "device": "cpu",
+      "weightsPath": null,
+      "options": {}
+    },
+    {
+      "id": "demo-classifier",
+      "provider": "python_factory",
+      "enabled": true,
+      "mode": "real",
+      "version": "your-local-version",
+      "operations": [
+        "classification"
+      ],
+      "device": "cpu",
+      "weightsPath": "../weights/classifier.pt",
+      "options": {},
+      "factory": "your_package.models:create_model"
+    }
+  ],
+  "llm": {
+    "enabled": false
+  }
+}

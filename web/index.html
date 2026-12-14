@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Terra Agent · 遥感对话助手</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Terra Agent 首页"><span class="brand-icon">◈</span><span>TERRA<span class="brand-sub">REMOTE SENSING AGENT</span></span></a>
+    <button class="new-chat" id="new-session"><span>＋</span> 开启新对话 <small>↗</small></button>
+    <div class="side-section-title">我的对话 <span id="history-count">0</span></div>
+    <nav id="history" aria-label="历史对话"><p class="history-empty">你的分析对话会保存在这里</p></nav>
+    <div class="side-bottom"><div class="workspace-card"><span>▧</span><div>遥感研究工作区<small><i class="status-dot"></i>本地演示环境</small></div><b>⌄</b></div><div class="sidebar-footer"><span class="avatar">RS</span><span>研究员<small>Terra workspace</small></span><span class="settings-icon">✳</span></div></div>
+  </aside>
+  <main class="chat-main" id="workspace">
+    <header class="topbar"><div class="agent-identity"><span class="agent-small">◈</span><div>Terra Agent <span class="tag">DEMO</span><small><i class="status-dot"></i><span id="health">正在连接服务</span></small></div></div><div class="top-actions"><button id="switch-models" type="button" aria-haspopup="dialog">⇄ 切换模型</button><span class="private-label">◉ 本地工作空间</span><button id="toggle-inspector" aria-label="展开或收起资源面板" aria-expanded="true">◫</button></div></header>
+    <div class="conversation-scroll" id="conversation-scroll">
+      <section class="welcome" id="welcome"><div class="welcome-mark"><span>◈</span><i></i><b>✦</b></div><div class="eyebrow">YOUR GEOSPATIAL COPILOT</div><h1>你好，我是 Terra。<br><span>一起探索遥感数据中的答案。</span></h1><p>告诉我你的分析目标，我会检索数据、调用遥感工具，<br>并把执行过程和结果带回这段对话。</p><div class="starter-grid">
+        <button data-prompt="有哪些可用的遥感数据？"><span class="starter-icon">▦</span><strong>从数据开始</strong><p>检索光学、SAR 与多时相影像</p><i>↗</i></button>
+        <button data-prompt="对秋季光学影像做地物分类，并统计各类占比"><span class="starter-icon">▧</span><strong>识别地表覆盖</strong><p>查看水体、植被与建设用地分布</p><i>↗</i></button>
+        <button data-prompt="对春季和秋季影像做变化检测"><span class="starter-icon">⇄</span><strong>发现地物变化</strong><p>对比两个时相，汇总变化结果</p><i>↗</i></button>
+        <button data-prompt="对全部光学影像做 NDVI 时序分析"><span class="starter-icon">⌁</span><strong>理解时序趋势</strong><p>分析多时相植被指数的变化</p><i>↗</i></button>
+      </div><div class="welcome-hint"><button data-prompt="对 Houston 高光谱和 LiDAR 做分类">✧ 试试真实模型：Houston 高光谱与 LiDAR 联合分类 ↗</button></div></section>
+      <section class="messages" id="messages" aria-label="对话消息" aria-live="polite"></section>
+    </div>
+    <div class="composer-dock"><div class="attachment-chips" id="attached-datasets"></div><form id="chat-form" class="composer"><label class="sr-only" for="prompt">发送给 Terra Agent 的消息</label><textarea id="prompt" rows="2" maxlength="2000" placeholder="描述你的遥感分析任务，或接着上一次分析继续提问…" required></textarea><div class="composer-tools"><div><button type="button" id="attach-data" class="attach-button">＋ 选择数据</button><span class="composer-divider"></span><span class="mode-label"><i class="status-dot"></i>遥感分析助手</span></div><div><span class="keyboard-hint">Enter 发送 · Shift + Enter 换行</span><button type="submit" id="send-button" aria-label="发送消息">↑</button></div></div></form><div class="composer-footnote"><span id="model-note">默认模型与影像为模拟实现，结果仅用于流程演示。</span><span id="char-count">0 / 2000</span></div><p id="form-error" role="alert" hidden></p></div>
+  </main>
+  <aside class="inspector" id="inspector"><div class="inspector-heading"><div><span class="eyebrow">WORKSPACE CONTEXT</span><h2>分析资源</h2></div><span class="resource-live">● 已就绪</span></div><div class="inspector-tabs" role="tablist" aria-label="资源类型"><button role="tab" aria-selected="true" data-panel="data-panel">数据 <span id="dataset-count">4</span></button><button role="tab" aria-selected="false" data-panel="skills-panel">技能</button><button role="tab" aria-selected="false" data-panel="memory-panel">记忆</button></div>
+    <section class="inspector-panel" id="data-panel" role="tabpanel"><div class="panel-description"><h3>数据目录</h3><p>选定数据后发送消息，Agent 会使用这些索引进行分析。</p></div><label class="sr-only" for="modality-filter">筛选数据类型</label><select id="modality-filter"><option value="">全部数据源</option><option value="optical">光学影像</option><option value="sar">SAR 影像</option></select><div id="datasets" class="dataset-list"></div><div class="data-selection-summary"><span id="selected-count">未指定数据 · 自动选择</span><button id="clear-selection">清空</button></div><div class="info-note"><span>ⓘ</span><p>这里只保存元数据与索引。GB 级影像留在外部存储，不进入对话上下文。</p></div><div class="region-card"><span>DEMO REGION / 001</span><div class="region-grid"><i></i><b>＋</b></div><strong>示例研究区</strong><small>31.1–31.2° N · 121.1–121.2° E</small><em>抽象示意 · 非真实影像</em></div></section>
+    <section class="inspector-panel" id="skills-panel" role="tabpanel" hidden><div class="panel-description"><h3>遥感技能库</h3><p>点击技能，将任务示例填入对话。执行前自动检查数据要求。</p></div><div id="skills"></div><a href="/api/schema" target="_blank" rel="noopener" class="schema-link">查看标准接口契约 ↗</a></section>
+    <section class="inspector-panel" id="memory-panel" role="tabpanel" hidden><div class="panel-description"><h3>会话记忆</h3><p>保留任务摘要、数据与产物索引。可以说“沿用上次数据”继续分析。</p></div><div class="memory-stats"><div><span>成功分析记忆</span><b id="memory-count">0 条</b></div><div><span>最近规划上下文</span><b id="context-size">0 / 24 KB</b></div></div><div id="memories" class="memory-list"><p class="muted">完成一次分析后，将在这里形成摘要。</p></div><details class="context-details"><summary>查看最近规划上下文</summary><pre id="context-json">尚无分析任务</pre></details><div class="info-note"><span>▤</span><p>最近 6 条消息的文本片段与 5 条任务记忆参与规划；每条消息最多取 500 字符。</p></div></section>
+    <div class="inspector-footer"><span>◈ 索引 + 摘要</span><span>INTERFACE v1.0</span></div>
+  </aside>
+  <dialog id="model-dialog" aria-labelledby="model-dialog-title">
+    <div class="model-dialog-heading"><div><span class="eyebrow">MODEL SETTINGS</span><h2 id="model-dialog-title">选择模型方案</h2></div><button id="close-model-dialog" type="button" aria-label="关闭模型设置">×</button></div>
+    <p class="model-intro">分别选择负责理解任务的大模型，以及执行遥感分析的模型。切换只影响新任务，正在执行的任务继续使用原方案。</p>
+    <form id="model-form">
+      <label for="planner-profile">对话与规划模型</label><select id="planner-profile"></select><div class="model-profile-info" id="planner-profile-info"></div>
+      <label for="tools-profile">遥感工具模型</label><select id="tools-profile"></select><div class="model-profile-info" id="tools-profile-info"></div>
+      <p class="model-notice" id="model-notice" role="status"></p><p id="model-error" role="alert" hidden></p>
+      <div class="model-dialog-footer"><small>此设置对当前服务所有对话生效，并保存在本机。不会自动下载权重或替你启动推理服务。</small><button id="apply-models" type="submit">应用模型方案</button></div>
+    </form>
+  </dialog>
+</body></html>

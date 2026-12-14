@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "planners": [
+    {
+      "id": "rules",
+      "name": "离线规则规划",
+      "category": "demo",
+      "description": "无需 API，使用规则理解任务，不调用大模型。",
+      "llm": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI 在线 API",
+      "category": "online",
+      "description": "填写 apiKey 即可；模型名可改为账号已开通的 Chat Completions 模型。",
+      "llm": {
+        "enabled": true,
+        "provider": "openai_compatible",
+        "model": "gpt-4.1-mini",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiKeyEnv": "OPENAI_API_KEY",
+        "temperature": 0,
+        "maxOutputTokens": 2048,
+        "tokenParameter": "max_tokens",
+        "apiKey": "",
+        "timeoutSeconds": 60,
+        "jsonMode": true
+      }
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek 在线 API",
+      "category": "online",
+      "description": "填写 apiKey；预设中国北京兼容地址，可改为自己工作空间或地域地址。",
+      "llm": {
+        "enabled": true,
+        "provider": "openai_compatible",
+        "model": "deepseek-flash",
+        "baseUrl": "https://api.deepseek.com",
+        "apiKeyEnv": "DS_API_KEY",
+        "temperature": 0,
+        "maxOutputTokens": 2048,
+        "apiKey": "",
+        "timeoutSeconds": 60,
+        "jsonMode": true,
+        "tokenParameter": "max_tokens"
+      }
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问在线 API",
+      "category": "online",
+      "description": "填写 apiKey；预设中国北京兼容地址，可改为自己工作空间或地域地址。",
+      "llm": {
+        "enabled": true,
+        "provider": "openai_compatible",
+        "model": "qwen-plus",
+        "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "apiKeyEnv": "DASHSCOPE_API_KEY",
+        "temperature": 0,
+        "maxOutputTokens": 2048,
+        "apiKey": "",
+        "timeoutSeconds": 60,
+        "jsonMode": true,
+        "tokenParameter": "max_tokens"
+      }
+    },
+    {
+      "id": "vllm",
+      "name": "本地 / 内网 vLLM",
+      "category": "local",
+      "description": "将 baseUrl 改为 vLLM 服务器地址，model 填 served-model-name；无认证时 apiKey 留空。",
+      "llm": {
+        "enabled": true,
+        "provider": "openai_compatible",
+        "model": "remote-sensing-planner",
+        "baseUrl": "http://127.0.0.1:8000/v1",
+        "apiKeyEnv": null,
+        "temperature": 0,
+        "maxOutputTokens": 2048,
+        "apiKey": "",
+        "timeoutSeconds": 60,
+        "jsonMode": true,
+        "tokenParameter": "max_tokens"
+      }
+    },
+    {
+      "id": "ollama",
+      "name": "本地 Ollama 推理",
+      "category": "local",
+      "description": "先在 Ollama 下载 qwen3:8b 或修改 model 为已下载的模型；无认证时 apiKey 留空。",
+      "llm": {
+        "enabled": true,
+        "provider": "openai_compatible",
+        "model": "qwen3:8b",
+        "baseUrl": "http://127.0.0.1:11434/v1",
+        "apiKeyEnv": null,
+        "temperature": 0,
+        "maxOutputTokens": 2048,
+        "apiKey": "",
+        "timeoutSeconds": 60,
+        "jsonMode": true,
+        "tokenParameter": "max_tokens"
+      }
+    },
+    {
+      "id": "lmstudio",
+      "name": "本地 LM Studio 推理",
+      "category": "local",
+      "description": "修改 model 为 LM Studio 中已加载的模型 ID，并启动本地服务；无认证时 apiKey 留空。",
+      "llm": {
+        "enabled": true,
+        "provider": "openai_compatible",
+        "model": "your-loaded-model",
+        "baseUrl": "http://127.0.0.1:1234/v1",
+        "apiKeyEnv": null,
+        "temperature": 0,
+        "maxOutputTokens": 2048,
+        "apiKey": "",
+        "timeoutSeconds": 60,
+        "jsonMode": true,
+        "tokenParameter": "max_tokens"
+      }
+    },
+    {
+      "id": "custom",
+      "name": "自定义 OpenAI 兼容 API",
+      "category": "online",
+      "description": "填写 model、baseUrl、apiKey；兼容 OpenAI Chat Completions 协议。",
+      "llm": {
+        "enabled": true,
+        "provider": "openai_compatible",
+        "model": "your-model-id",
+        "baseUrl": "http://127.0.0.1:8000/v1",
+        "apiKeyEnv": "TERRA_CUSTOM_API_KEY",
+        "temperature": 0,
+        "maxOutputTokens": 2048,
+        "apiKey": "",
+        "timeoutSeconds": 60,
+        "jsonMode": true,
+        "tokenParameter": "max_tokens"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "id": "demo",
+      "name": "离线模拟遥感模型",
+      "category": "demo",
+      "description": "分类、检测等均为模拟输出，无需网络或权重。",
+      "modelsConfig": "config/models.offline.example.json"
+    },
+    {
+      "id": "remote",
+      "name": "远程遥感 HTTP 模型",
+      "category": "online",
+      "description": "使用 models.remote.example.json 的端点，需先启动模型服务。",
+      "modelsConfig": "config/models.remote.example.json"
+    },
+    {
+      "id": "python-demo",
+      "name": "本地 Python 工厂演示",
+      "category": "demo",
+      "description": "可运行的本地函数包装示例，输出仍为模拟数据。",
+      "modelsConfig": "config/models.example.json"
+    },
+    {
+      "id": "local-weights",
+      "name": "本地遥感分类权重",
+      "category": "local",
+      "description": "配置本地权重与工厂后启用；其余能力维持离线模拟。",
+      "modelsConfig": "config/models.local.example.json"
+    }
+  ]
+}

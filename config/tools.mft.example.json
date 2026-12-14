@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "tools": [
+    {
+      "operation": "classification",
+      "model": "mft-houston",
+      "factory": "tools.mft:MFTClassificationTool",
+      "timeoutSeconds": 120,
+      "parameters": {
+        "normalize": false
+      }
+    },
+    {
+      "operation": "classification_map",
+      "model": "mft-houston",
+      "factory": "tools.classification_map:ClassificationMapTool",
+      "timeoutSeconds": 120,
+      "parameters": {}
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0",
+  "models": [
+    {
+      "id": "mft-houston",
+      "provider": "http_api",
+      "enabled": true,
+      "mode": "real",
+      "version": "houston-pretrained-v1",
+      "operations": [
+        "classification",
+        "classification_map"
+      ],
+      "device": "server",
+      "weightsPath": null,
+      "options": {
+        "endpoint": "http://127.0.0.1:8101/predict",
+        "apiKeyEnv": null,
+        "timeoutSeconds": 120
+      }
+    }
+  ],
+  "llm": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0",
+  "models": [
+    {
+      "id": "demo-core",
+      "provider": "http_api",
+      "enabled": true,
+      "mode": "real",
+      "version": "synthetic-fixtures-v2",
+      "operations": [
+        "classification",
+        "detection",
+        "change_detection",
+        "preprocessing",
+        "time_series"
+      ],
+      "device": "server",
+      "weightsPath": null,
+      "options": {
+        "endpoint": "http://127.0.0.1:8100/predict",
+        "apiKeyEnv": null,
+        "timeoutSeconds": 60
+      }
+    },
+    {
+      "id": "demo-classifier",
+      "provider": "http_api",
+      "enabled": true,
+      "mode": "real",
+      "version": "synthetic-fixtures-v2",
+      "operations": [
+        "classification"
+      ],
+      "device": "server",
+      "weightsPath": null,
+      "options": {
+        "endpoint": "http://127.0.0.1:8100/predict",
+        "apiKeyEnv": null,
+        "timeoutSeconds": 60
+      }
+    }
+  ],
+  "llm": {
+    "enabled": false,
+    "provider": "not_connected",
+    "model": "replace-with-your-chat-model",
+    "baseUrl": null,
+    "apiKeyEnv": "TERRA_LLM_API_KEY",
+    "temperature": 0.0,
+    "maxOutputTokens": 2048,
+    "timeoutSeconds": 60
+  }
+}

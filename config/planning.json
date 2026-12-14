@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0",
+  "skillFirst": true,
+  "dynamicEnabled": true,
+  "observeAfterEachStep": true,
+  "maxToolSteps": 8,
+  "maxReplans": 2,
+  "maxPlanOutputTokens": 4096
+}

@@ -1,0 +1,19 @@
+{
+  "modelId": "mft-houston",
+  "version": "houston-pretrained-v1",
+  "gpu": "1",
+  "device": "cuda:0",
+  "batchSize": 64,
+  "sourcePath": "/media/xd132/USER_new/jjh/MFT-main/MFT-main/Model/MFT.py",
+  "weightsPath": "/media/xd132/USER_new/jjh/MFT-main/MFT-main/Model/Houston/net_params_MFT.pkl",
+  "outputDir": "/media/xd132/USER_new/jjh/agent-show/.runtime/mft-results",
+  "datasets": {
+    "mft://houston-test": {
+      "hsiPath": "/media/xd132/USER_new/jjh/MFT-main/MFT-main/DATA/Houston11x11/HSI_Te.mat",
+      "lidarPath": "/media/xd132/USER_new/jjh/MFT-main/MFT-main/DATA/Houston11x11/LIDAR_Te.mat",
+      "labelsPath": "/media/xd132/USER_new/jjh/MFT-main/MFT-main/DATA/Houston11x11/TeLabel.mat",
+      "key": "Data",
+      "spatialIndexPath": "/media/xd132/USER_new/jjh/MFT-main/test_runs/20261211_houston/test_spatial_index.npz"
+    }
+  }
+}

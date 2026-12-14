@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "tools": [
+    {
+      "operation": "classification",
+      "model": "demo-classifier",
+      "timeoutSeconds": 120,
+      "parameters": {
+        "tileSize": 512,
+        "classes": [
+          "water",
+          "vegetation",
+          "built_up",
+          "bare_soil"
+        ]
+      },
+      "factory": "tools.classification:ClassificationTool"
+    },
+    {
+      "operation": "detection",
+      "model": "demo-core",
+      "timeoutSeconds": 120,
+      "parameters": {
+        "targetClasses": [
+          "building"
+        ],
+        "confidenceThreshold": 0.9
+      },
+      "factory": "tools.building_detection:BuildingDetectionTool"
+    },
+    {
+      "operation": "change_detection",
+      "model": "demo-core",
+      "timeoutSeconds": 120,
+      "parameters": {
+        "changeType": "land_cover"
+      },
+      "factory": "tools.change_detection:ChangeDetectionTool"
+    },
+    {
+      "operation": "preprocessing",
+      "model": "demo-core",
+      "timeoutSeconds": 120,
+      "parameters": {
+        "tileSize": 512,
+        "normalize": true
+      },
+      "factory": "tools.preprocessing:PreprocessingTool"
+    },
+    {
+      "operation": "time_series",
+      "model": "demo-core",
+      "timeoutSeconds": 120,
+      "parameters": {
+        "index": "NDVI",
+        "aggregation": "region_mean"
+      },
+      "factory": "tools.time_series:TimeSeriesTool"
+    }
+  ]
+}

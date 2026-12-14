@@ -1,0 +1,44 @@
+{
+  "id": "raster-preprocess",
+  "name": "多源影像入库前整理",
+  "operation": "preprocessing",
+  "version": "2.0.0",
+  "description": "检查输入数量及数据引用 → 按配置准备多源影像 → 汇总处理数据清单",
+  "modality": null,
+  "minInputs": 1,
+  "maxInputs": 20,
+  "steps": [
+    {
+      "id": "check-inputs",
+      "type": "validate_inputs",
+      "title": "检查输入数量及数据引用"
+    },
+    {
+      "id": "run-preprocessing",
+      "type": "tool",
+      "title": "按配置准备多源影像",
+      "operation": "preprocessing",
+      "parameters": {
+        "tileSize": 512,
+        "normalize": true
+      }
+    },
+    {
+      "id": "write-report",
+      "type": "summarize",
+      "title": "汇总处理数据清单"
+    }
+  ],
+  "goal": "为一批多源影像建立处理后数据索引，记录来源、处理参数与输出引用。",
+  "whenToUse": "需要将多源影像整理为后续分析输入时。",
+  "failurePolicy": "stop",
+  "deliverables": [
+    "输入数据 ID 与产物引用",
+    "各执行步骤的状态记录",
+    "包含工具摘要、来源和限制的任务报告"
+  ],
+  "limitations": [
+    "当前模型和数据均为模拟，不能用于真实遥感调查结论。",
+    "输入检查仅验证元数据；云量检查、真实配准及人工复核未实现。"
+  ]
+}

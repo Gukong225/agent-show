@@ -1,0 +1,51 @@
+{
+  "id": "vegetation-series",
+  "name": "区域植被季节变化调查",
+  "operation": "time_series",
+  "version": "2.0.0",
+  "description": "检查时相、网格及 red/nir 波段 → 准备按时间排列的多期影像 → 获取各时相区域平均 NDVI → 汇总植被时序调查报告",
+  "modality": "optical",
+  "minInputs": 3,
+  "maxInputs": 20,
+  "steps": [
+    {
+      "id": "check-inputs",
+      "type": "validate_inputs",
+      "title": "检查时相、网格及 red/nir 波段"
+    },
+    {
+      "id": "run-preprocessing",
+      "type": "tool",
+      "title": "准备按时间排列的多期影像",
+      "operation": "preprocessing",
+      "parameters": {}
+    },
+    {
+      "id": "run-time_series",
+      "type": "tool",
+      "title": "获取各时相区域平均 NDVI",
+      "operation": "time_series",
+      "parameters": {
+        "index": "NDVI",
+        "aggregation": "region_mean"
+      }
+    },
+    {
+      "id": "write-report",
+      "type": "summarize",
+      "title": "汇总植被时序调查报告"
+    }
+  ],
+  "goal": "按时间顺序整理至少三景影像的 NDVI 序列，交付日期与数值及来源引用。",
+  "whenToUse": "需要查看同一区域多个时相的植被指数变化时。",
+  "failurePolicy": "stop",
+  "deliverables": [
+    "输入数据 ID 与产物引用",
+    "各执行步骤的状态记录",
+    "包含工具摘要、来源和限制的任务报告"
+  ],
+  "limitations": [
+    "当前模型和数据均为模拟，不能用于真实遥感调查结论。",
+    "输入检查仅验证元数据；云量检查、真实配准及人工复核未实现。"
+  ]
+}
