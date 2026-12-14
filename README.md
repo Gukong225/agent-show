@@ -1,4 +1,4 @@
-# Terra Agent · 遥感对话 Demo
+# 遥感agent Demo
 
 直接询问“你有什么工具”可查看实际注册列表；已提供 Markdown/TXT/JSON 文档列出、读取、创建和编辑工具。用法与代码位置见 [DOCUMENT_TOOLS.md](docs/DOCUMENT_TOOLS.md)。
 
